@@ -12,6 +12,8 @@ export const en = {
     "practice.locked": "Finish Lesson 0 first",
     "practice.timeattack.title": "Time Attack",
     "practice.timeattack.desc": "Decompose as many words as you can before the clock runs out.",
+    "practice.slicer.title": "Word Slicer",
+    "practice.slicer.desc": "Swipe flying letters in order to complete English words.",
     "practice.study.title": "Decompose & Learn",
     "practice.study.desc": "Slice a word, then read what it means. No timer.",
     "practice.study.reveal": "Show the meaning",

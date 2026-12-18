@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 源 Minamoto (`etymology-quest`)
 
-## Getting Started
+英単語を語源（部品＝morpheme）に分解して学ぶ Next.js アプリと、単語スライスミニゲーム **Word Slicer**（`/word-slicer`）の統合リポジトリです。
 
-First, run the development server:
+## 主な機能
+
+- **Path & Lessons (`/`, `/course/[courseId]`, `/lesson/[wordId]`)**: 語根・接頭辞・接尾辞を分解と組み立てで学ぶレッスン。
+- **Practice (`/practice`)**:
+  - **Time Attack (`/speedrun`)**: 制限時間内の語源分解チャレンジ。
+  - **分解して覚える (`/practice/study`)**: 自分のペースで語源を分解して意味を確認。
+  - **穴埋め (`/practice/cloze`)**: 欠けた部品を思い出して埋める想起練習。
+  - **言葉を組み立てる (`/practice/build`)**: 部品を組み合わせて単語を作る自由演習。
+  - **Word Slicer (`/word-slicer`)**: 飛んでくるアルファベットをスワイプで斬って英単語を完成させるミニゲーム。
+- **Dictionary (`/dictionary`) & Progress (`/profile`)**: 語源辞書、SRS 復習、連続学習日数（お休み札対応）。
+
+## 開発コマンド
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # 開発サーバー (http://localhost:3000)
+npm run lint     # ESLint
+npm test         # Vitest ユニット・データ検証テスト
+npm run build    # 本番ビルド
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 統合されたリポジトリ
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `koukidel/etymology-quest`（旧 `etymology-drops`）: 本リポジトリ（メイン）
+- `koukidel/etymology-quest-legacy`（アーカイブ）: 初期 React + Vite プロトタイプ
+- `koukidel/word-slicer-legacy`（アーカイブ）: 単体 HTML5 Canvas ミニゲーム（`/word-slicer` に統合）

@@ -1,4 +1,4 @@
-# 源 Minamoto (etymology-drops)
+# 源 Minamoto (etymology-quest)
 
 英単語を語源（部品＝morpheme）に分解して学ぶ Next.js アプリ。UI コピーは日本語がデフォルト（`src/locales/ja.ts` が正、`en.ts` を同期）。
 

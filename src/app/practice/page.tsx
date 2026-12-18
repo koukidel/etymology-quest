@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Zap, BookOpenText, Blocks, PuzzleIcon } from "lucide-react";
+import { Zap, BookOpenText, Blocks, PuzzleIcon, Swords } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { FirstVisitHint } from "@/components/ui/FirstVisitHint";
 import { useMounted } from "@/hooks/useMounted";
@@ -17,6 +17,7 @@ export default function PracticePage() {
         { href: "/practice/study", icon: BookOpenText, title: t("practice.study.title"), desc: t("practice.study.desc") },
         { href: "/practice/cloze", icon: PuzzleIcon, title: t("practice.cloze.title"), desc: t("practice.cloze.desc") },
         { href: "/practice/build", icon: Blocks, title: t("practice.build.title"), desc: t("practice.build.desc") },
+        { href: "/word-slicer", icon: Swords, title: t("practice.slicer.title"), desc: t("practice.slicer.desc") },
     ];
 
     return (

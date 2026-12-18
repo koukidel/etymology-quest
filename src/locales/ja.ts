@@ -12,6 +12,8 @@ export const ja = {
     "practice.locked": "まず Lesson 0 を終えましょう",
     "practice.timeattack.title": "Time Attack",
     "practice.timeattack.desc": "制限時間内に、できるだけ多くの言葉を分解しよう。",
+    "practice.slicer.title": "Word Slicer",
+    "practice.slicer.desc": "飛んでくる文字をスワイプで斬って、英単語を完成させるミニゲーム。",
     "practice.study.title": "分解して覚える",
     "practice.study.desc": "言葉を分解して、その意味を読む。時間制限なし。",
     "practice.study.reveal": "意味を見る",
