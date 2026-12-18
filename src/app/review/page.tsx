@@ -66,7 +66,7 @@ export default function ReviewPage() {
                         {nextLesson && (
                             <Link
                                 href={`/lesson/${nextLesson.lesson.id}`}
-                                className="px-8 py-2.5 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity"
+                                className="px-8 py-2.5 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors"
                             >
                                 {t("review.next_lesson")}
                             </Link>

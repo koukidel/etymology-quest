@@ -143,7 +143,7 @@ export function SpeedrunRunner() {
                         ))}
                     </div>
                 </div>
-                <button onClick={start} className="px-10 py-3 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity">
+                <button onClick={start} className="px-10 py-3 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors">
                     {t("speedrun.start")}
                 </button>
                 <div>
@@ -181,7 +181,7 @@ export function SpeedrunRunner() {
                     </span>
                 </div>
                 <div className="flex flex-col items-center gap-4 pt-2">
-                    <button onClick={start} className="px-10 py-3 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity active:scale-[0.98]">
+                    <button onClick={start} className="px-10 py-3 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors active:scale-[0.98]">
                         {t("speedrun.again")}
                     </button>
                     <Link href="/" className="text-sm text-muted-foreground hover:text-foreground underline underline-offset-4">

@@ -21,7 +21,7 @@ interface Props {
 function renderEm(text: string): React.ReactNode[] {
     return text.split(/(\*\*[^*]+\*\*)/g).map((seg, i) =>
         seg.startsWith("**") && seg.endsWith("**")
-            ? <em key={i} className="not-italic font-serif font-semibold text-accent">{seg.slice(2, -2)}</em>
+            ? <em key={i} className="not-italic font-serif font-semibold text-cta">{seg.slice(2, -2)}</em>
             : <span key={i}>{seg}</span>
     );
 }
@@ -64,7 +64,7 @@ function Narration({ text, cta, onNext }: { text: string; cta: string; onNext: (
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 + paras.length * 0.35 }}
                 onClick={onNext}
-                className="px-10 py-3 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity active:scale-[0.98]"
+                className="px-10 py-3 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors active:scale-[0.98]"
             >
                 {cta}
             </motion.button>
@@ -178,7 +178,7 @@ export function GuidedOnboarding({ onComplete, onExit, firstRun = false }: Props
                                 >鳥</motion.span>
                             </div>
                             <p className="text-lg text-foreground leading-relaxed whitespace-pre-line mb-12">{renderEm(t('guide.split'))}</p>
-                            <button onClick={next} className="px-10 py-3 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity">
+                            <button onClick={next} className="px-10 py-3 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors">
                                 {t('guide.continue')}
                             </button>
                         </div>
@@ -213,7 +213,7 @@ export function GuidedOnboarding({ onComplete, onExit, firstRun = false }: Props
                             {quizSolved && (
                                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                                     <p className="text-lg text-foreground leading-relaxed whitespace-pre-line mb-8">{renderEm(t('guide.quiz.reveal'))}</p>
-                                    <button onClick={next} className="px-10 py-3 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity">
+                                    <button onClick={next} className="px-10 py-3 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors">
                                         {t('guide.continue')}
                                     </button>
                                 </motion.div>
@@ -226,7 +226,7 @@ export function GuidedOnboarding({ onComplete, onExit, firstRun = false }: Props
                             <p className="text-muted-foreground mb-6">{t('guide.bridge.lead')}</p>
                             <p className="font-serif text-6xl text-foreground mb-10">breakfast</p>
                             <p className="text-lg text-foreground leading-relaxed whitespace-pre-line text-left sm:text-center mb-12">{renderEm(t('guide.bridge'))}</p>
-                            <button onClick={next} className="px-10 py-3 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity">
+                            <button onClick={next} className="px-10 py-3 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors">
                                 {t('guide.bridge.cta')}
                             </button>
                         </div>
@@ -261,7 +261,7 @@ export function GuidedOnboarding({ onComplete, onExit, firstRun = false }: Props
                             <p className="font-serif text-3xl text-foreground mb-4">{t('guide.final')}</p>
                             {/* Tomorrow is already explained today: one button, no re-orienting. */}
                             <p className="text-sm text-muted-foreground mb-12">{t('guide.final.sub')}</p>
-                            <button onClick={onComplete} className="px-10 py-3 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity">
+                            <button onClick={onComplete} className="px-10 py-3 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors">
                                 {t('guide.begin')}
                             </button>
                         </div>

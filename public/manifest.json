@@ -1,7 +1,7 @@
 {
-  "name": "源 Minamoto — 語源で覚える英単語",
-  "short_name": "源",
-  "description": "分ければ、意味が見える。英単語を語源の部品に分解して学ぶアプリ。",
+  "name": "Zougo ｜ 造語法で覚える英単語",
+  "short_name": "Zougo",
+  "description": "英単語は、部品でできている。組めば、作れる。造語法で覚える英単語アプリ。",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f2ebda",

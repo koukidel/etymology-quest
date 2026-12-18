@@ -66,20 +66,27 @@ export function FirstRun() {
                         <FirstRunProgress stage={1} />
 
                         <div className="flex flex-col items-center mb-8">
-                            <Seal size={44} />
-                            {/* The seal speaks: a guide, not a splash screen. */}
-                            <p className="mt-4 text-sm text-muted-foreground">
-                                {t("firstrun.greeting")}
+                            <div className="flex items-center gap-3">
+                                <Seal size={48} />
+                                <span className="font-serif text-3xl font-semibold tracking-tight text-foreground">
+                                    {t("app.title")}
+                                </span>
+                            </div>
+                            <p className="mt-2 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                                {t("firstrun.subtitle")}
                             </p>
                         </div>
 
-                        <h1 className="font-serif text-3xl leading-snug text-foreground mb-8 whitespace-pre-line">
+                        <h1 className="font-serif text-3xl leading-snug text-foreground mb-3 whitespace-pre-line">
                             {t("firstrun.value")}
                         </h1>
+                        <p className="mb-8 text-sm text-muted-foreground">
+                            {t("firstrun.greeting")}
+                        </p>
 
                         <button
                             onClick={() => setScreen("split")}
-                            className="px-12 py-3.5 bg-foreground text-background rounded-full text-lg hover:opacity-90 transition-opacity active:scale-[0.98]"
+                            className="px-12 py-3.5 bg-cta text-cta-foreground rounded-full text-lg font-medium shadow-sm hover:bg-cta-hover transition-colors active:scale-[0.98]"
                         >
                             {t("firstrun.start")}
                         </button>
@@ -101,7 +108,7 @@ export function FirstRun() {
                                     {nudge && !reduce && (
                                         <motion.span
                                             aria-hidden
-                                            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full border-2 border-accent pointer-events-none"
+                                            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full border-2 border-cta pointer-events-none"
                                             animate={{ scale: [0.6, 1.5], opacity: [0.8, 0] }}
                                             transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
                                         />
@@ -148,7 +155,7 @@ export function FirstRun() {
                                 </p>
                                 <button
                                     onClick={go}
-                                    className="px-12 py-3.5 bg-foreground text-background rounded-full text-lg hover:opacity-90 transition-opacity active:scale-[0.98]"
+                                    className="px-12 py-3.5 bg-cta text-cta-foreground rounded-full text-lg font-medium shadow-sm hover:bg-cta-hover transition-colors active:scale-[0.98]"
                                 >
                                     {t("firstrun.continue")}
                                 </button>

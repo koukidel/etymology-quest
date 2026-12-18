@@ -1,5 +1,5 @@
-// 落款 (rakkan) seal mark: the brand stamp. Vermilion square, white 源.
-// Used in the header, empty states, and share surfaces.
+// 落款 (rakkan) seal mark: the Zougo brand stamp. Burnt orange square, cream 造.
+// Used in the header, onboarding, empty states, and share surfaces.
 export function Seal({ size = 28 }: { size?: number }) {
     return (
         <span
@@ -8,13 +8,13 @@ export function Seal({ size = 28 }: { size?: number }) {
             style={{
                 width: size,
                 height: size,
-                background: "#a33b26",
+                background: "#D14E00",
                 color: "#f7f3e9",
                 fontSize: size * 0.62,
                 boxShadow: "inset 0 0 0 1px rgba(247,243,233,0.35)",
             }}
         >
-            源
+            造
         </span>
     );
 }

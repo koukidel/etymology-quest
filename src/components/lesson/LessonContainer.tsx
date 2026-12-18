@@ -154,11 +154,11 @@ export function LessonContainer({ word, onFinished }: Props) {
             const g = ctx.createLinearGradient(0, 0, 0, 1080);
             g.addColorStop(0, '#f5eede'); g.addColorStop(1, '#ebe2ce');
             ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1080);
-            ctx.fillStyle = '#a33b26';
+            ctx.fillStyle = '#D14E00';
             ctx.beginPath(); ctx.roundRect(90, 90, 132, 132, 28); ctx.fill();
             ctx.fillStyle = '#f7f3e9'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.font = '600 84px "Noto Serif JP", "Hiragino Mincho ProN", serif';
-            ctx.fillText('源', 156, 162);
+            ctx.fillText('造', 156, 162);
             ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
             ctx.fillStyle = '#c9a24c'; ctx.font = '44px "Noto Serif JP", serif';
             ctx.fillText(language === 'ja' ? 'コース修了' : 'Course complete', 90, 500);
@@ -169,9 +169,9 @@ export function LessonContainer({ word, onFinished }: Props) {
                 language === 'ja' ? `これまでに ${masteredWords.length}語 ・ ${localDate()}` : `${masteredWords.length} words so far · ${localDate()}`,
                 90, 680);
             ctx.fillStyle = '#949b80'; ctx.font = '32px Inter, system-ui, sans-serif';
-            ctx.fillText('源 Minamoto', 90, 960);
+            ctx.fillText('Zougo', 90, 960);
             const a = document.createElement('a');
-            a.download = `minamoto-${course?.id ?? word.id}.png`;
+            a.download = `zougo-${course?.id ?? word.id}.png`;
             a.href = c.toDataURL('image/png');
             a.click();
         };
@@ -305,7 +305,7 @@ export function LessonContainer({ word, onFinished }: Props) {
                     {onFinished ? (
                         <button
                             onClick={onFinished}
-                            className="px-10 py-3 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity active:scale-[0.98]"
+                            className="px-10 py-3 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors active:scale-[0.98]"
                         >
                             {t('today.continue')}
                         </button>
@@ -314,7 +314,7 @@ export function LessonContainer({ word, onFinished }: Props) {
                             {nextLessonId && (
                                 <Link
                                     href={`/lesson/${nextLessonId}`}
-                                    className="px-10 py-3 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity"
+                                    className="px-10 py-3 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors"
                                 >
                                     {t('lesson.complete.continue')}
                                 </Link>

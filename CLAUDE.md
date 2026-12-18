@@ -1,6 +1,6 @@
-# 源 Minamoto (etymology-quest)
+# Zougo (etymology-quest)
 
-英単語を語源（部品＝morpheme）に分解して学ぶ Next.js アプリ。UI コピーは日本語がデフォルト（`src/locales/ja.ts` が正、`en.ts` を同期）。
+英単語を造語法メソッド（word-creation method / morpheme）で分解・組み立てて学ぶ Next.js アプリ。UI コピーは日本語がデフォルト（`src/locales/ja.ts` が正、`en.ts` を同期）。
 
 ## Writing rules（必ず守る）
 

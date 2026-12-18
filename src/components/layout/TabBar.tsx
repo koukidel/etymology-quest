@@ -54,12 +54,12 @@ export function TabBar() {
                             key={tab.href}
                             href={tab.href}
                             className={`relative flex flex-col items-center gap-1 py-2.5 text-[10px] transition-colors ${
-                                tab.active ? "text-accent" : "text-muted-foreground"}`}
+                                tab.active ? "text-cta" : "text-muted-foreground"}`}
                         >
                             <span className="relative">
                                 <Icon size={20} strokeWidth={tab.active ? 2.2 : 1.8} />
                                 {fresh && (
-                                    <span className="absolute -top-0.5 -right-1 w-1.5 h-1.5 rounded-full bg-accent" aria-hidden />
+                                    <span className="absolute -top-0.5 -right-1 w-1.5 h-1.5 rounded-full bg-cta" aria-hidden />
                                 )}
                             </span>
                             {tab.label}

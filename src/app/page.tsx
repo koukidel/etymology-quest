@@ -162,7 +162,7 @@ function TodayCard() {
           {cameYesterday ? t('today.yesterday') : t('today.tagline')}
         </span>
       </span>
-      <span className="ml-auto text-2xl" style={{ color: 'var(--plate-gold)' }}>→</span>
+      <span className="ml-auto w-10 h-10 shrink-0 rounded-full bg-cta text-cta-foreground grid place-items-center text-xl shadow-sm group-hover:bg-cta-hover transition-colors">→</span>
     </Link>
   );
 }

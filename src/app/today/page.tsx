@@ -90,7 +90,7 @@ export default function TodayPage() {
                             .replace('{days}', String(Math.max(1, activeStreak)))}
                     </p>
                     <div className="flex flex-col items-center gap-4">
-                        <Link href="/" className="px-10 py-3 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity">
+                        <Link href="/" className="px-10 py-3 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors">
                             {t("speedrun.back")}
                         </Link>
                         <div className="flex items-center gap-6 text-sm">

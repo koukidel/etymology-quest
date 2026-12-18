@@ -50,8 +50,7 @@ export function PathChoice() {
                             <BookOpen size={20} />
                         </span>
                         <span className="min-w-0 flex-1">
-                            <span className="inline-block text-[10px] uppercase tracking-[0.15em] rounded-full px-2 py-0.5 mb-1.5"
-                                style={{ color: "var(--plate-gold)", boxShadow: "var(--plate-gold-ring)" }}>
+                            <span className="inline-block text-[10px] uppercase tracking-[0.15em] rounded-full px-2.5 py-0.5 mb-1.5 bg-cta text-cta-foreground font-semibold">
                                 {t("choice.badge")}
                             </span>
                             <span className="block font-serif text-xl" style={{ color: "var(--plate-fg)" }}>

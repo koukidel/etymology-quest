@@ -237,7 +237,7 @@ export default function DictionaryPage() {
 
                 {filtered.length === 0 && wordHits.length === 0 && (
                     <div className="mt-12 text-center">
-                        <p className="font-serif text-3xl text-border mb-3">源</p>
+                        <p className="font-serif text-3xl text-border mb-3">造</p>
                         <p className="text-sm text-muted-foreground">
                             {ja ? `「${searchQuery}」は見つかりませんでした。` : `Nothing found for “${searchQuery}”.`}
                         </p>

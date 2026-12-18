@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { Seal } from "@/components/ui/Seal";
 
 export default function Error({
     error,
@@ -16,7 +17,10 @@ export default function Error({
 
     return (
         <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center space-y-4">
-            <p className="font-serif text-5xl text-foreground">源</p>
+            <div className="flex items-center gap-3">
+                <Seal size={40} />
+                <span className="font-serif text-4xl font-semibold text-foreground">Zougo</span>
+            </div>
             <h2 className="font-serif text-3xl text-foreground">問題が発生しました</h2>
             <p className="text-muted-foreground max-w-md">
                 ページの表示中にエラーが起きました。学習の進捗は保存されています。
@@ -24,7 +28,7 @@ export default function Error({
             <div className="flex items-center gap-6 pt-2">
                 <button
                     onClick={reset}
-                    className="px-8 py-3 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity"
+                    className="px-8 py-3 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors"
                 >
                     もう一度読み込む
                 </button>

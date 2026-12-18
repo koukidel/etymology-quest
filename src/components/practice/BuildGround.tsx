@@ -292,7 +292,7 @@ export function BuildGround() {
                     )}
                     <Link
                         href={upNext ? `/lesson/${upNext.lessonId}` : "/"}
-                        className="mt-3 px-6 py-2.5 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity active:scale-[0.98]"
+                        className="mt-3 px-6 py-2.5 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors active:scale-[0.98]"
                     >
                         {t("practice.build.locked_cta")}
                     </Link>
@@ -415,7 +415,7 @@ export function BuildGround() {
                     <button
                         onClick={judge}
                         disabled={!lex || assembly.length === 0}
-                        className="px-6 py-2.5 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity disabled:opacity-40 shrink-0"
+                        className="px-6 py-2.5 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors disabled:opacity-40 shrink-0"
                     >
                         {lex ? t("practice.build.judge") : t("practice.build.loading")}
                     </button>

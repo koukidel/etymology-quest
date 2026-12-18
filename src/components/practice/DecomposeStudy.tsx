@@ -91,7 +91,7 @@ export function DecomposeStudy() {
 
                     <button
                         onClick={next}
-                        className="px-10 py-3 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity"
+                        className="px-10 py-3 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors"
                     >
                         {t("practice.study.next")}
                     </button>

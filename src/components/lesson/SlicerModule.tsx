@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Word } from "@/data/types";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -20,6 +20,8 @@ export function SlicerModule({ word, onComplete, autoHintMs, completeLabel }: Pr
     const [isComplete, setIsComplete] = useState(false);
     const [hintActive, setHintActive] = useState(false);
     const [wrongCut, setWrongCut] = useState<number | null>(null);
+    const containerRef = useRef<HTMLDivElement | null>(null);
+    const rowRef = useRef<HTMLDivElement | null>(null);
     const { t, language } = useTranslation();
 
     useEffect(() => {
@@ -30,6 +32,32 @@ export function SlicerModule({ word, onComplete, autoHintMs, completeLabel }: Pr
         }, autoHintMs);
         return () => clearInterval(timer);
     }, [autoHintMs, isComplete, foundCuts]);
+
+    // Auto-fit long words (e.g. "Quarantine") inside the viewport width without wrapping.
+    useEffect(() => {
+        if (isComplete) return;
+        const container = containerRef.current;
+        const row = rowRef.current;
+        if (!container || !row) return;
+
+        const fit = () => {
+            const available = container.clientWidth - 8;
+            const natural = row.offsetWidth;
+            const scale = natural > available && available > 0 ? Math.max(0.5, available / natural) : 1;
+            row.style.transform = scale < 1 ? `scale(${scale})` : "";
+        };
+
+        const rafId = requestAnimationFrame(fit);
+        const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit) : null;
+        observer?.observe(container);
+        window.addEventListener("resize", fit);
+
+        return () => {
+            cancelAnimationFrame(rafId);
+            observer?.disconnect();
+            window.removeEventListener("resize", fit);
+        };
+    }, [word.word, foundCuts.length, isComplete]);
 
     // Valid cut positions fall between blocks; labels spell the word.
     const cuts = useMemo(() => {
@@ -88,7 +116,8 @@ export function SlicerModule({ word, onComplete, autoHintMs, completeLabel }: Pr
 
                 <button
                     onClick={() => onComplete && onComplete()}
-                    className="w-full max-w-xs sm:w-auto px-10 py-3 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity"                >
+                    className="w-full max-w-xs sm:w-auto px-10 py-3 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors"
+                >
                     {completeLabel ?? t('lesson.slicer.continue')}
                 </button>
             </motion.div>
@@ -96,73 +125,78 @@ export function SlicerModule({ word, onComplete, autoHintMs, completeLabel }: Pr
     }
 
     // The word must NEVER wrap: slicing across a line break contradicts the
-    // whole exercise. Long words scale down instead (fit-to-width tiers).
+    // whole exercise. Long words scale smoothly via clamp() plus JS ResizeObserver fallback.
     const len = word.word.length;
-    const letterCls = len >= 13 ? "text-xl sm:text-4xl"
-        : len >= 11 ? "text-2xl sm:text-5xl"
-        : len >= 9 ? "text-4xl sm:text-6xl"
-        : "text-5xl sm:text-6xl";
-    const gapCls = len >= 13 ? "w-5 -mx-1"
-        : len >= 11 ? "w-6 -mx-1"
-        : len >= 9 ? "w-8 -mx-1"
-        : "w-10 -mx-1.5";
+    const maxPx = len >= 15 ? 30 : len >= 12 ? 36 : len >= 10 ? 44 : len >= 8 ? 52 : 60;
+    const minPx = len >= 13 ? 16 : 20;
+    const vwFactor = Math.min(10, Number((72 / Math.max(len, 1)).toFixed(2)));
+    const wordFontSize = `clamp(${minPx}px, ${vwFactor}vw, ${maxPx}px)`;
 
     return (
         <section className="text-center py-8">
-            <motion.div
-                animate={wrongCut !== null ? { x: [0, -5, 5, -3, 3, 0] } : {}}
-                transition={{ duration: 0.35 }}
-                className="flex flex-nowrap items-center justify-center select-none py-10"
-            >
-                {word.word.split('').map((char, i) => {
-                    const cutIndex = i + 1;
-                    const isLast = i === word.word.length - 1;
-                    const isFound = foundCuts.includes(cutIndex);
-                    const isHinted = hintActive && cuts.includes(cutIndex) && !isFound;
+            <div ref={containerRef} className="w-full overflow-hidden flex justify-center">
+                <div
+                    ref={rowRef}
+                    style={{ fontSize: wordFontSize }}
+                    className="inline-flex flex-nowrap items-center justify-center origin-center"
+                >
+                    <motion.div
+                        animate={wrongCut !== null ? { x: [0, -5, 5, -3, 3, 0] } : {}}
+                        transition={{ duration: 0.35 }}
+                        className="flex flex-nowrap items-center justify-center select-none py-10"
+                    >
+                        {word.word.split('').map((char, i) => {
+                            const cutIndex = i + 1;
+                            const isLast = i === word.word.length - 1;
+                            const isFound = foundCuts.includes(cutIndex);
+                            const isHinted = hintActive && cuts.includes(cutIndex) && !isFound;
 
-                    // A found cut pushes the two sides slightly apart — the
-                    // word visibly "comes apart" instead of just gaining a line.
-                    const cutBefore = foundCuts.includes(i); // cut right before this letter
-                    return (
-                        <div key={i} className="flex items-center">
-                            <motion.span
-                                animate={{ marginLeft: cutBefore ? 6 : 0 }}
-                                className={`font-serif text-foreground tracking-[0.05em] ${letterCls}`}
-                            >
-                                {char}
-                            </motion.span>
+                            // A found cut pushes the two sides slightly apart — the
+                            // word visibly "comes apart" instead of just gaining a line.
+                            const cutBefore = foundCuts.includes(i); // cut right before this letter
+                            return (
+                                <div key={i} className="flex items-center">
+                                    <motion.span
+                                        animate={{ marginLeft: cutBefore ? 6 : 0 }}
+                                        className="font-serif text-foreground tracking-[0.04em] leading-none"
+                                    >
+                                        {char}
+                                    </motion.span>
 
-                            {!isLast && (
-                                <button
-                                    onClick={() => handleCut(cutIndex)}
-                                    aria-label={`Cut after letter ${i + 1}`}
-                                    className={`h-16 cursor-pointer flex items-center justify-center group relative ${gapCls}`}
-                                >
-                                    {isFound ? (
-                                        <motion.div
-                                            initial={{ height: 0 }}
-                                            animate={{ height: '100%' }}
-                                            className="w-px bg-accent"
-                                        />
-                                    ) : (
-                                        <div className={`w-1 h-1 rounded-full transition-all ${
-                                            wrongCut === cutIndex
-                                                ? "bg-error scale-[2.5]"
-                                                : isHinted ? "bg-accent scale-150" : "bg-border group-hover:bg-accent/50"
-                                        }`} />
+                                    {!isLast && (
+                                        <button
+                                            onClick={() => handleCut(cutIndex)}
+                                            aria-label={`Cut after letter ${i + 1}`}
+                                            style={{ width: "0.56em", marginInline: "-0.12em", minWidth: "16px" }}
+                                            className="h-16 cursor-pointer flex items-center justify-center group relative"
+                                        >
+                                            {isFound ? (
+                                                <motion.div
+                                                    initial={{ height: 0 }}
+                                                    animate={{ height: '100%' }}
+                                                    className="w-0.5 bg-cta"
+                                                />
+                                            ) : (
+                                                <div className={`w-1.5 h-1.5 rounded-full transition-all ${
+                                                    wrongCut === cutIndex
+                                                        ? "bg-error scale-[2.2]"
+                                                        : isHinted ? "bg-cta scale-150" : "bg-border group-hover:bg-cta/60"
+                                                }`} />
+                                            )}
+                                        </button>
                                     )}
-                                </button>
-                            )}
-                        </div>
-                    );
-                })}
-            </motion.div>
+                                </div>
+                            );
+                        })}
+                    </motion.div>
+                </div>
+            </div>
 
             <div className="flex items-center justify-center gap-6 mt-6">
                 <p className="text-sm text-muted-foreground">{t('lesson.slicer.tap_gaps')}</p>
                 <button
                     onClick={showHint}
-                    className="text-sm text-accent hover:opacity-80 transition-opacity underline underline-offset-4"
+                    className="text-sm text-cta hover:opacity-80 transition-opacity underline underline-offset-4"
                 >
                     {t('lesson.slicer.hint')}
                 </button>

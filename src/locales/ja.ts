@@ -1,5 +1,5 @@
 export const ja = {
-    "app.title": "源",
+    "app.title": "Zougo",
 
     "nav.path": "Path",
     "nav.dictionary": "Dictionary",
@@ -62,7 +62,7 @@ export const ja = {
     "guide.assoc1": "お見事！ **break**（壊す）と **fast**（断食）。\n\n「断食を壊す」。でも、なぜそれが朝食に？",
     "guide.assoc2": "寝ている間、何も食べていない。つまり**断食**です。\n\n朝いちばんの食事が、その断食を**破る**。\n\nだから **breakfast**。",
     "guide.moral": "多くの英単語は、**分解**と**連想**で意味に辿り着けます。\n\n覚えやすく、忘れにくく、言葉の歴史まで見えてくる。",
-    "guide.final": "では、いざ語源の世界へ。",
+    "guide.final": "では、いざ造語法の世界へ。",
     "guide.begin": "始める",
     "guide.continue": "続ける",
 
@@ -135,7 +135,7 @@ export const ja = {
 
     "today.title": "今日の一歩",
     "today.minutes": "約3分",
-    "today.tagline": "1日3分、語源で英単語。",
+    "today.tagline": "1日3分、造語法で英単語。",
     "today.card_start": "最初の単語を習う",
     "today.card_done": "今日の一歩、完了",
     "today.one_more": "もう一歩すすむ",
@@ -216,8 +216,9 @@ export const ja = {
 
     // First-open takeover
     "firstrun.progress": "はじめの一歩 {n}/3",
+    "firstrun.subtitle": "造語法で覚える英単語",
     "firstrun.greeting": "さっそく1つ、単語を割ってみましょう",
-    "firstrun.value": "英単語は、部品でできている。\n分ければ、覚えられる。",
+    "firstrun.value": "英単語は、部品でできている。\n組めば、作れる。",
     "firstrun.start": "はじめる",
     "firstrun.time": "かかる時間：1分程度",
     "firstrun.tap": "まずは、これをタップ",

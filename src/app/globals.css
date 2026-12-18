@@ -28,6 +28,11 @@
   --color-accent-foreground: #fbf5e7;
   --color-ring: #2f5a3c;
 
+  /* Burnt orange CTA & high-contrast emphasis */
+  --color-cta: #d14e00;
+  --color-cta-hover: #b84300;
+  --color-cta-foreground: #fbf5e7;
+
   /* mistakes — warm terracotta red, matches the editorial palette */
   --color-error: #b3402a;
 

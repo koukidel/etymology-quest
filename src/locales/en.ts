@@ -1,5 +1,5 @@
 export const en = {
-    "app.title": "Minamoto",
+    "app.title": "Zougo",
 
     "nav.path": "Path",
     "nav.dictionary": "Dictionary",
@@ -62,7 +62,7 @@ export const en = {
     "guide.assoc1": "Well done! **break** (to break) + **fast** (going without food).\n\n'Breaking a fast' — but why is that the morning meal?",
     "guide.assoc2": "While you sleep, you eat nothing. You are **fasting**.\n\nThe first meal of the day **breaks** that fast.\n\nSo: **breakfast**.",
     "guide.moral": "Most English words open up through **taking apart** and **connecting**.\n\nWords stick better, and their history comes into view.",
-    "guide.final": "Now, into the world of etymology.",
+    "guide.final": "Now, into the world of word-creation.",
     "guide.begin": "Begin",
     "guide.continue": "Continue",
 
@@ -135,7 +135,7 @@ export const en = {
 
     "today.title": "Today's step",
     "today.minutes": "about 3 min",
-    "today.tagline": "Three minutes a day, through etymology.",
+    "today.tagline": "Three minutes a day, through word-creation.",
     "today.card_start": "Learn your first word",
     "today.card_done": "Today's step is done",
     "today.one_more": "Take one more step",
@@ -216,8 +216,9 @@ export const en = {
 
     // First-open takeover
     "firstrun.progress": "First steps {n}/3",
+    "firstrun.subtitle": "Learn English through word-creation",
     "firstrun.greeting": "Let's crack one word open right away",
-    "firstrun.value": "English words are made of parts.\nSplit them, and they stick.",
+    "firstrun.value": "English words are made of parts.\nCombine them, and you can build them.",
     "firstrun.start": "Begin",
     "firstrun.time": "Takes about a minute",
     "firstrun.tap": "First, tap this",

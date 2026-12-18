@@ -240,7 +240,7 @@ export default function ProfilePage() {
                                 const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
                                 const a = document.createElement('a');
                                 a.href = URL.createObjectURL(blob);
-                                a.download = `minamoto-progress-${localDate()}.json`;
+                                a.download = `zougo-progress-${localDate()}.json`;
                                 a.click();
                                 URL.revokeObjectURL(a.href);
                             }}

@@ -34,7 +34,7 @@ export default function StoriesPage() {
         const url = typeof window !== "undefined" ? `${window.location.origin}/stories` : "";
         try {
             if (navigator.share) {
-                await navigator.share({ title: `源 Minamoto ・ ${w.word}`, text, url });
+                await navigator.share({ title: `Zougo ・ ${w.word}`, text, url });
             } else {
                 await navigator.clipboard.writeText(`${text}\n${url}`);
             }

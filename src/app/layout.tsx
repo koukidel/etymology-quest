@@ -38,24 +38,24 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   // Set NEXT_PUBLIC_SITE_URL at deploy time so OG image URLs are absolute.
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "源 Minamoto ｜ 語源で覚える英単語",
-  description: "分ければ、意味が見える。英単語を語源の部品に分解して学ぶアプリ。少しの部品が、何千もの単語に届く。",
+  title: "Zougo ｜ 造語法で覚える英単語",
+  description: "英単語は、部品でできている。組めば、作れる。造語法メソッドで英単語を分解・組み立てて学ぶアプリ。",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "源 Minamoto",
+    title: "Zougo",
   },
   openGraph: {
-    title: "源 Minamoto ｜ 語源で覚える英単語",
-    description: "分ければ、意味が見える。英単語を語源の部品に分解して学ぶアプリ。",
+    title: "Zougo ｜ 造語法で覚える英単語",
+    description: "英単語は、部品でできている。組めば、作れる。造語法で覚える英単語アプリ。",
     type: "website",
     images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "源 Minamoto ｜ 語源で覚える英単語",
-    description: "分ければ、意味が見える。英単語を語源の部品に分解して学ぶアプリ。",
+    title: "Zougo ｜ 造語法で覚える英単語",
+    description: "英単語は、部品でできている。組めば、作れる。造語法で覚える英単語アプリ。",
     images: ["/og.png"],
   },
 };

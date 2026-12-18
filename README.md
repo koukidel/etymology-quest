@@ -1,6 +1,6 @@
-# 源 Minamoto (`etymology-quest`)
+# Zougo (`etymology-quest`)
 
-英単語を語源（部品＝morpheme）に分解して学ぶ Next.js アプリと、単語スライスミニゲーム **Word Slicer**（`/word-slicer`）の統合リポジトリです。
+造語法メソッド（word-creation method）に基づき、英単語を部品（morpheme）に分解・組み立てて学ぶ Next.js アプリと、単語スライスミニゲーム **Word Slicer**（`/word-slicer`）の統合リポジトリです。
 
 ## 主な機能
 

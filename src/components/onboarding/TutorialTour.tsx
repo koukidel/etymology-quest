@@ -230,14 +230,14 @@ export function TutorialTour() {
                 </button>
                 {step !== 1 && (
                     isLast ? (
-                        <button onClick={finish} className="px-8 py-2.5 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity active:scale-[0.98]">
+                        <button onClick={finish} className="px-8 py-2.5 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors active:scale-[0.98]">
                             {t("tutorial.finish")}
                         </button>
                     ) : (
                         <button
                             onClick={next}
                             disabled={nextBlocked}
-                            className="px-8 py-2.5 bg-foreground text-background rounded-full hover:opacity-90 transition-opacity active:scale-[0.98] disabled:opacity-30"
+                            className="px-8 py-2.5 bg-cta text-cta-foreground rounded-full hover:bg-cta-hover transition-colors active:scale-[0.98] disabled:opacity-30"
                         >
                             {t("tutorial.next")}
                         </button>
